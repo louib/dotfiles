@@ -24,7 +24,7 @@
             # xclip (or wl-clipboard) is required to clip to the system clipboard.
             inherit xclip;
             # Copilot requires a version of Node.js > 16.x
-            inherit nodejs_24;
+            inherit nodejs_26;
             inherit nil;
             inherit rust-analyzer;
             inherit cargo;
@@ -42,10 +42,10 @@
             inherit gopls;
             inherit go;
             inherit gotools; # Includes goimports and other useful Go tools
-            typescript-language-server = nodePackages.typescript-language-server;
-            yaml-language-server = nodePackages.yaml-language-server;
-            json-language-server = nodePackages.vscode-langservers-extracted;
-            bash-language-server = nodePackages.bash-language-server;
+            typescript-language-server = typescript-language-server;
+            yaml-language-server = yaml-language-server;
+            json-language-server = vscode-langservers-extracted;
+            bash-language-server = bash-language-server;
             # There is also terraform-lsp which I could try
             inherit terraform-ls;
             inherit taplo;
@@ -93,25 +93,27 @@
                   nvim-lastplace
                   nvim-lspconfig
                   nvim-cmp
-                  cmp-emoji
                   cmp-nvim-lsp
                   cmp-buffer
                   cmp-path
                   cmp-cmdline
                   cmp-dictionary
-                  cmp-spell
 
                   cmp-vsnip # required to add completion engine support to nvim-cmp
                   vim-vsnip # required to add completion engine support to nvim-cmp
 
-                  copilot-lua
-                  copilot-cmp
+                  # Using unfree license now
+                  # copilot-lua
+                  # copilot-cmp
 
                   fzf-lua
 
                   # Language-related plugins
                   vim-nix
-                  typescript-vim
+
+                  # Using unfree license now
+                  # typescript-vim
+
                   rust-vim
                   vim-go
                 ];
