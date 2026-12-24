@@ -13,14 +13,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-    - uses: DeterminateSystems/nix-installer-action@v22
+    - uses: DeterminateSystems/nix-installer-action@v23
 
     - name: installing stylua
       # We're reusing the version from the neovim configuration so that we get expect
       # exactly the same style locally and in the CI.
-      run: nix profile install ./flakes/nvim/#stylua
+      run: nix profile add ./flakes/nvim/#stylua
 
     - name: running stylua on lua scripts
       run: |

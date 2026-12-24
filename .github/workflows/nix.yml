@@ -13,9 +13,9 @@ jobs:
     name: nix flake check
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-    - uses: DeterminateSystems/nix-installer-action@v22
+    - uses: DeterminateSystems/nix-installer-action@v23
 
     - name: Running `nix flake check` on flakes
       run: |
@@ -31,14 +31,14 @@ jobs:
     name: alejandra
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-    - uses: DeterminateSystems/nix-installer-action@v22
+    - uses: DeterminateSystems/nix-installer-action@v23
 
     - name: installing alejandra
       # We're reusing the version from the neovim configuration so that we get expect
       # exactly the same style locally and in the CI.
-      run: nix profile install ./flakes/nvim/#alejandra
+      run: nix profile add ./flakes/nvim/#alejandra
 
     - name: running alejandra on nix scripts
       run: |
